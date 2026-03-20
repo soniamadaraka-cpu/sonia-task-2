@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Personal Information Form</title>
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 30px;
+    }
+
+    .form-container {
+      background-color: #ffffff;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .form-container h1 {
+      text-align: center;
+      color: #1a1a2e;
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .form-container p.subtitle {
+      text-align: center;
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 2px solid #e0e0e0;
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      color: #333;
+      background-color: #fafafa;
+      transition: border-color 0.3s;
+    }
+
+    input[type="text"]:focus,
+    input[type="date"]:focus,
+    textarea:focus {
+      border-color: #1a1a2e;
+      outline: none;
+      background-color: #fff;
+    }
+
+    .name-row {
+      display: flex;
+      gap: 14px;
+    }
+
+    .name-row .form-group {
+      flex: 1;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 24px;
+      margin-top: 4px;
+    }
+
+    .radio-group label {
+      font-weight: normal;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: #444;
+    }
+
+    .radio-group input[type="radio"] {
+      accent-color: #1a1a2e;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    button {
+      flex: 1;
+      padding: 11px;
+      font-size: 14px;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.1s;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-submit {
+      background-color: #1a1a2e;
+      color: #ffffff;
+    }
+
+    .btn-submit:hover {
+      background-color: #16213e;
+    }
+
+    .btn-reset {
+      background-color: #f0ad4e;
+      color: #ffffff;
+    }
+
+    .btn-reset:hover {
+      background-color: #e09a35;
+    }
+
+    .btn-cancel {
+      background-color: #e74c3c;
+      color: #ffffff;
+    }
+
+    .btn-cancel:hover {
+      background-color: #c0392b;
+    }
+
+    .required {
+      color: red;
+      margin-left: 2px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+
+    <h1>Personal Information</h1>
+    <p class="subtitle">Please fill in all the fields below</p>
+    <hr class="divider"/>
+
+    <form id="myForm" action="#" method="post">
+
+      <!-- NAME -->
+      <div class="name-row">
+        <div class="form-group">
+          <label for="firstname">First Name <span class="required">*</span></label>
+          <input type="text" id="firstname" name="firstname" placeholder="e.g. Sonia" required />
+        </div>
+        <div class="form-group">
+          <label for="lastname">Last Name <span class="required">*</span></label>
+          <input type="text" id="lastname" name="lastname" placeholder="e.g. Wanjiku" required />
+        </div>
+      </div>
+
+      <!-- DATE OF BIRTH -->
+      <div class="form-group">
+        <label for="dob">Date of Birth <span class="required">*</span></label>
+        <input type="date" id="dob" name="dob" required />
+      </div>
+
+      <!-- GENDER -->
+      <div class="form-group">
+        <label>Gender <span class="required">*</span></label>
+        <div class="radio-group">
+          <label>
+            <input type="radio" name="gender" value="male" required />
+            Male
+          </label>
+          <label>
+            <input type="radio" name="gender" value="female" />
+            Female
+          </label>
+        </div>
+      </div>
+
+      <!-- OPINION ON UBUNTU -->
+      <div class="form-group">
+        <label for="ubuntu">Your Opinion on the Phrase "Ubuntu" <span class="required">*</span></label>
+        <textarea id="ubuntu" name="ubuntu" placeholder="Ubuntu means 'I am because we are.' Share your thoughts on this phrase..." required></textarea>
+      </div>
+
+      <!-- BUTTONS -->
+      <div class="button-row">
+        <button type="submit" class="btn-submit">Submit</button>
+        <button type="reset" class="btn-reset">Clear</button>
+        <button type="button" class="btn-cancel" onclick="window.history.back()">Cancel</button>
+      </div>
+
+    </form>
+
+  </div>
+
+</body>
+</html>
